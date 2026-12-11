@@ -88,7 +88,7 @@ Replay MK062–MK067: `g++ -O3 -std=c++20 benchmarks/keith_doubly_true.cpp -o /t
 | MK078 | Short-game notation | solved | 1.e4 e5 2.Bc4 a5 3.Qf3 h5 4.Qxf7# is legal. Swap a5 and h5 for the same position at White’s fourth turn. Qf3 takes the king-bishop pawn on f7; the bishop on c4 protects the queen. |
 | MK079 | Long-game properties | solved | The 25-ply line is legal and uniquely specified by the board and printed moves; the arithmetic also has one assignment (MK039). |
 | MK080 | Draw chessametic | unsolved | No move sequence provided. |
-| MK081 | Branching chess problem | unsolved | No branching chess composition established in this pass. |
+| MK081 | Branching chess problem | unsolved | [Four-piece mate-in-two works in coordinate notation](#mk081--coordinate-notation-construction); Keith-style descriptive notation remains open. |
 | MK082 | Other games | solved | Keith’s checkers example on [Keith’s revised page](https://www.cadaeic.net/alphas.htm): G1-H2 + E3XG1 + C1XC5 = CURSES; unique numeric sum 61202 + 73361 + 11315 = 145878. |
 | MK083 | Four-rotation square | solved | All eight min/max variants have unique optima; underlying per-rotation counts 8, 9, 18, 18. |
 | MK084 | Larger squares | solved | Keith’s 5×5 grid from [Extreme Alphametics, pp. 145–150](https://www.matsolin.com/vogeler/Proceedings_of_the_recreational_mathemat.pdf#page=153): ABBCD / AEFEE / GEHIJ / FJJIE / JIJDG (ten symbols relabeled). Each rotation already has a unique solution, so each has a unique min and max. |
@@ -168,6 +168,19 @@ The unique mapping is `E=2 F=1 H=0 I=8 N=4 O=7 R=6 T=9 U=5 Y=3`. Permuting adden
 ### MK071 — The 17-letter record
 
 `PLENIPOTENTIARIES` is 17 letters long, but the mirror’s equation does not establish a record because it has no solution (MK033). A verified 67-letter result term from [Keith’s later paper](https://matsolin.com/vogeler/Proceedings_of_the_recreational_mathemat.pdf#page=156) is the number-name prefix `NINETYNINECENTILLIONNINETYNINENONILLIONNINETYNINEOCTILLION` followed by `NINETYONE`. In the corresponding puzzle one addend has the same prefix and ends in `TWENTYTWO`; the other addends total 69 in number words. CP-SAT confirms the digit assignment in MK058 is unique. This beats 17 when number-name compounds are allowed as single terms, as they are for the doubly-true puzzles. It does not settle a narrower record for single dictionary words in literary alphametics, or disprove what Keith believed at the time.
+
+### MK081 — Coordinate notation construction
+
+White: king c3, queen h8. Black: king c1, pawn h2. White to move and mate in two. FEN: `7Q/8/8/8/8/2K5/7p/2k5 w - - 0 1`.
+
+Exhaustive legal-move enumeration found no mate in one and exactly one key, **1.Qxh2!**. Each of Black’s two legal replies has exactly one mating response. Write each move as its uppercase from-square followed by its to-square, retaining the printed digits; use `IWIN` as the sum.
+
+| Line | Alphametic | Unique digit sum |
+|---|---|---|
+| 1.Qxh2 Kd1 2.Qd2# | `H8H2 + C1D1 + H2D2 = IWIN` | 1812 + 4181 + 1282 = 7275 |
+| 1.Qxh2 Kb1 2.Qb2# | `H8H2 + C1B1 + H2B2 = IWIN` | 1812 + 4181 + 1282 = 7275 |
+
+Exhaustive digit assignment gives one solution per line: `H=1 C=4 I=7 W=2 N=5`, with `D=8` or `B=8` respectively. The two sums are isomorphic by renaming D to B. This is a partial result; a construction using Keith’s descriptive notation is still missing. Non-isomorphic branch sums would be a stronger result.
 
 ### MK087 — Four characters, sixteen puzzles
 
