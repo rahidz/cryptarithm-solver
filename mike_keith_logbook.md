@@ -1,6 +1,6 @@
 # Mike Keith alphametics — logbook
 
-**65 solved · 7 refuted · 1 unsatisfiable · 20 unsolved** across 93 rows in [the CSV](mike_keith_alphametics.csv).
+**66 solved · 7 refuted · 1 unsatisfiable · 19 unsolved** across 93 rows in [the CSV](mike_keith_alphametics.csv).
 
 The 49 seed equations were enumerated under the [mirror’s rules](https://www.math.uni-bielefeld.de/~sillke/PUZZLES/ALPHAMETIC/alphametic-mike-keith.html): base ten, distinct symbols, no leading zero (even for single-letter words), and fixed digits reusable by symbols. An exact integer meet-in-the-middle enumeration agreed with CP-SAT on all seed counts. For the doubly-true claims, enumerate integer partitions (unordered addend multisets, at least two addends) of each result from 2 to 54. Discard a partition only if an addend word exceeds the result length or the combined alphabet exceeds ten letters; expand standard English number words without spaces or hyphens and test for exactly one digit assignment. All 54,440 surviving candidates below 50 were classified.
 
@@ -75,7 +75,7 @@ Replay MK062–MK067: `g++ -O3 -std=c++20 benchmarks/keith_doubly_true.cpp -o /t
 | MK065 | Largest known doubly-true result | unsolved | Later examples exceed 1000; they do not establish what Keith knew when he wrote the page. [What would settle it](#mk065--largest-sum-the-author-knew). |
 | MK066 | Unique unique example below fifty | solved | Exactly one count of 1 below 50, at 11. See MK063 for the complete nonzero distribution. |
 | MK067 | Unique unique integer | refuted | 54 is the first counterexample. [Witness and proof of both kinds of uniqueness](#mk067--why-54-is-a-counterexample). |
-| MK068 | Story of alphametics | unsolved | [Extreme Alphametics, pp. 145–150](https://www.matsolin.com/vogeler/Proceedings_of_the_recreational_mathemat.pdf#page=153) gives a narrative poem with a unique alphametic per line; that is not the requested per-sentence construction. |
+| MK068 | Story of alphametics | solved | [A six-sentence story](#mk068--three-wishes); each sentence has exactly one digit assignment on its own. |
 | MK069 | Sevvoth meter | unsolved | Perfect meter is not given an objective criterion. |
 | MK070 | Flatiana syllables | solved | 5 = 1+2+2; 7 = 1+2+2+1+1; 5 = 1+2+1+1, using ordinary English pronunciations. |
 | MK071 | Seventeen-letter word | refuted | 17 is not a maximum if concatenated number names count as terms. [What the 67-letter example does and doesn’t establish](#mk071--the-17-letter-record). |
@@ -164,6 +164,23 @@ The conjecture concerns two different counts: a qualifying puzzle must have exac
 ```
 
 The unique mapping is `E=2 F=1 H=0 I=8 N=4 O=7 R=6 T=9 U=5 Y=3`. Permuting addends does not create a new puzzle. No result below 54 other than 11 has a count of one: below 50 see MK063; at 50–53 the counts are 190, 26, 21, and 0. This is the first counterexample under these conventions, not a claim of discovery priority: [Keith’s later table](https://www.matsolin.com/vogeler/Proceedings_of_the_recreational_mathemat.pdf#page=153) already records one at 54.
+
+### MK068 — Three wishes
+
+> A girl stole a glass bottle. A genie yawned inside. It said, “State three wishes.” The thief needed one friend. “Stay and share dinner.” They wished away their dishes.
+
+For [Keith’s per-sentence challenge](https://www.math.uni-bielefeld.de/~sillke/PUZZLES/ALPHAMETIC/alphametic-mike-keith.html#lit), the last word of **each sentence** is its sum. All preceding words are addends, including articles and dialogue tags. Ignore case and punctuation; start a fresh letter-to-digit mapping each sentence. The title is not part of the puzzle.
+
+| # | Alphametic | Only solution |
+|---:|---|---|
+| 1 | `A + GIRL + STOLE + A + GLASS = BOTTLE` | 9 + 4605 + 78253 + 9 + 45977 = 128853 |
+| 2 | `A + GENIE + YAWNED = INSIDE` | 7 + 90620 + 174603 = 265230 |
+| 3 | `IT + SAID + STATE + THREE = WISHES` | 67 + 8563 + 87574 + 72044 = 168248 |
+| 4 | `THE + THIEF + NEEDED + ONE = FRIEND` | 628 + 62184 + 388080 + 938 = 451830 |
+| 5 | `STAY + AND + SHARE = DINNER` | 9786 + 841 + 93825 = 104452 |
+| 6 | `THEY + WISHED + AWAY + THEIR = DISHES` | 8960 + 437965 + 1410 + 89632 = 537967 |
+
+Column-by-column digit search and independent CP-SAT enumeration both found exactly one assignment per row. To replay, pass any one equation above to `python main.py --mode all` as a single quoted argument.
 
 ### MK071 — The 17-letter record
 
