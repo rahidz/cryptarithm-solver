@@ -1,6 +1,6 @@
 # Mike Keith alphametics — logbook
 
-**65 solved · 6 refuted · 1 unsatisfiable · 3 unsolved** across 75 rows in [the CSV](mike_keith_alphametics.csv).
+**66 solved · 6 refuted · 1 unsatisfiable · 2 unsolved** across 75 rows in [the CSV](mike_keith_alphametics.csv).
 
 The 49 seed equations were enumerated under the [mirror’s rules](https://www.math.uni-bielefeld.de/~sillke/PUZZLES/ALPHAMETIC/alphametic-mike-keith.html): base ten, distinct symbols, no leading zero (even for single-letter words), and fixed digits reusable by symbols. An exact integer meet-in-the-middle enumeration agreed with CP-SAT on all seed counts. For the doubly-true claims, enumerate integer partitions (unordered addend multisets, at least two addends) of each result from 2 to 54. Discard a partition only if an addend word exceeds the result length or the combined alphabet exceeds ten letters; expand standard English number words without spaces or hyphens and test for exactly one digit assignment. All 54,440 surviving candidates below 50 were classified.
 
@@ -71,7 +71,7 @@ Replay the doubly-true counts (MK062, MK063, MK066, MK067): `g++ -O3 -std=c++20 
 | MK074 | Exact literary quotations | solved | The two exact-quotation examples MK036 and MK037 both have one assignment. |
 | MK078 | Short-game notation | solved | 1.e4 e5 2.Bc4 a5 3.Qf3 h5 4.Qxf7# is legal. Swap a5 and h5 for the same position at White’s fourth turn. Qf3 takes the king-bishop pawn on f7; the bishop on c4 protects the queen. |
 | MK079 | Long-game properties | solved | The 25-ply line is legal and uniquely specified by the board and printed moves; the arithmetic also has one assignment (MK039). |
-| MK080 | Draw chessametic | unsolved | No move sequence provided. |
+| MK080 | Draw chessametic | solved | [Two published sums ending in `DRAW`](#mk080--two-published-draw-chessametics); Torbijn’s is unique without an extra clue. |
 | MK081 | Branching chess problem | solved | [Two descriptive-notation constructions](#mk081--branching-chessametics): one with three different mates and three different totals, and a four-piece version with Keith’s `BOOHOO`. |
 | MK082 | Other games | solved | Keith’s checkers example on [Keith’s revised page](https://www.cadaeic.net/alphas.htm): G1-H2 + E3XG1 + C1XC5 = CURSES; unique numeric sum 61202 + 73361 + 11315 = 145878. |
 | MK083 | Four-rotation square | solved | All eight min/max variants have unique optima; underlying per-rotation counts 8, 9, 18, 18. |
@@ -159,6 +159,14 @@ Column-by-column digit search and independent CP-SAT enumeration both found exac
 ### MK071 — The 17-letter record
 
 `PLENIPOTENTIARIES` is 17 letters long, but the mirror’s equation does not establish a record because it has no solution (MK033). A verified 67-letter result term from [Keith’s later paper](https://matsolin.com/vogeler/Proceedings_of_the_recreational_mathemat.pdf#page=156) is the number-name prefix `NINETYNINECENTILLIONNINETYNINENONILLIONNINETYNINEOCTILLION` followed by `NINETYONE`. In the corresponding puzzle one addend has the same prefix and ends in `TWENTYTWO`; the other addends total 69 in number words. CP-SAT confirms the digit assignment in MK058 is unique. This beats 17 when number-name compounds are allowed as single terms, as they are for the doubly-true puzzles. It does not settle a narrower record for single dictionary words in literary alphametics, or disprove what Keith believed at the time.
+
+### MK080 — Two published DRAW chessametics
+
+Keith did not name the example he saw. Both of these appeared in the *Journal of Recreational Mathematics* in 1980. Torbijn is the closer match because his sum is unique without an extra clue. The boards below are reconstructions, not the original diagrams.
+
+**P. J. Torbijn, [“Black to Play and Draw”](https://www.mathtransit.com/mdetail.php?probid=89268&srcid=33), #863, 12:213.** The only solution to `P-Q6 + PxQ3 + K-B3 + K-K4 + K-K3 + K-Q4 + K-Q3 = DRAW` is `2036 + 2533 + 1083 + 1014 + 1013 + 1034 + 1033 = 9746`. White has Kf4 and Pc2; Black has Kf7 and Pd4. From `8/5k2/8/8/3p1K2/8/2P5/8 b - - 0 1`, the line is **1…d3 2.cxd3 Kf6 3.Ke4 Ke6 4.Kd4 Kd6**. The [Lichess tablebase](https://tablebase.lichess.ovh/standard?fen=8/5k2/8/8/3p1K2/8/2P5/8_b_-_-_0_1) confirms that only 1…d3 saves the draw.
+
+**Robert T. Kurosaka, [“Narrow Escape”](https://www.mathtransit.com/mdetail.php?probid=89329&srcid=33), #802, 12:45.** The sum `Q-R6 + R-B5 + P-B4 + RxP + QxP + RxQ = DRAW` has three solutions; only `3426 + 2495 + 1494 + 251 + 351 + 253 = 8270` meets the printed clue `Q > R`. From `5r2/8/2p5/8/8/1bP1Q3/2k5/K7 w - - 0 1`, **1.Qh6 Rf4 2.c4 Rxc4 3.Qxc6 Rxc6** stalemates White.
 
 ### MK081 — Branching chessametics
 
