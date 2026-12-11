@@ -1,6 +1,6 @@
 # Mike Keith alphametics — logbook
 
-**64 solved · 7 refuted · 1 unsatisfiable · 21 unsolved** across 93 rows in [the CSV](mike_keith_alphametics.csv).
+**65 solved · 7 refuted · 1 unsatisfiable · 20 unsolved** across 93 rows in [the CSV](mike_keith_alphametics.csv).
 
 The 49 seed equations were enumerated under the [mirror’s rules](https://www.math.uni-bielefeld.de/~sillke/PUZZLES/ALPHAMETIC/alphametic-mike-keith.html): base ten, distinct symbols, no leading zero (even for single-letter words), and fixed digits reusable by symbols. An exact integer meet-in-the-middle enumeration agreed with CP-SAT on all seed counts. For the doubly-true claims, enumerate integer partitions (unordered addend multisets, at least two addends) of each result from 2 to 54. Discard a partition only if an addend word exceeds the result length or the combined alphabet exceeds ten letters; expand standard English number words without spaces or hyphens and test for exactly one digit assignment. All 54,440 surviving candidates below 50 were classified.
 
@@ -94,7 +94,7 @@ Replay MK062–MK067: `g++ -O3 -std=c++20 benchmarks/keith_doubly_true.cpp -o /t
 | MK084 | Larger squares | solved | Keith’s 5×5 grid from [Extreme Alphametics, pp. 145–150](https://www.matsolin.com/vogeler/Proceedings_of_the_recreational_mathemat.pdf#page=153): ABBCD / AEFEE / GEHIJ / FJJIE / JIJDG (ten symbols relabeled). Each rotation already has a unique solution, so each has a unique min and max. |
 | MK085 | Horizontal and vertical words | solved | Keith’s 5×5 word square from [Extreme Alphametics, pp. 145–150](https://www.matsolin.com/vogeler/Proceedings_of_the_recreational_mathemat.pdf#page=153): BROOM / AORTA / BATTS / ACHES / SHORE. Columns: BABAS / ROACH / ORTHO / OTTER / MASSE. Verified unique in each reading: 29553 + 15961 + 21668 + 17408 = 84590; 26269 + 31647 + 13571 + 15503 = 86990. |
 | MK086 | Unique without optimization | solved | Under the per-rotation reading (each rotation unique without optimization), the MK084 grid works. Clockwise numeric sums: 10047 + 18388 + 28569 + 39968 = 96972; 27988 + 12440 + 22670 + 31145 = 94243; 38242 + 14225 + 24013 + 11516 = 87996; 10706 + 40331 + 28577 + 20073 = 99687. The four assignments are different; this is not a shared-mapping construction. |
-| MK087 | L=-U | unsolved | Puzzle statement not recovered from the linked reference. |
+| MK087 | L=-U | solved | Decodes to ABCD / EFGE / HCDI / FJAC. [All 16 extrema](#mk087--four-characters-sixteen-puzzles) are unique. |
 | MK088 | Order-n transformation | unsolved | Definition; [Keith’s revised page](https://www.cadaeic.net/alphas.htm) explicitly uses A=0, …, J=9. The older page omits how to encode 0. A bijective relabeling does not change solution counts. |
 | MK089 | Transformation example | solved | 234² = 54756, and 54756 mod 1000 = 756. |
 | MK090 | Order-three uniqueness | refuted | Same failed uniqueness claim as MK048. [Stage-two evidence](#mk048-and-mk090--where-the-order-three-chain-breaks). |
@@ -168,3 +168,27 @@ The unique mapping is `E=2 F=1 H=0 I=8 N=4 O=7 R=6 T=9 U=5 Y=3`. Permuting adden
 ### MK071 — The 17-letter record
 
 `PLENIPOTENTIARIES` is 17 letters long, but the mirror’s equation does not establish a record because it has no solution (MK033). A verified 67-letter result term from [Keith’s later paper](https://matsolin.com/vogeler/Proceedings_of_the_recreational_mathemat.pdf#page=156) is the number-name prefix `NINETYNINECENTILLIONNINETYNINENONILLIONNINETYNINEOCTILLION` followed by `NINETYONE`. In the corresponding puzzle one addend has the same prefix and ends in `TWENTYTWO`; the other addends total 69 in number words. CP-SAT confirms the digit assignment in MK058 is unique. This beats 17 when number-name compounds are allowed as single terms, as they are for the doubly-true puzzles. It does not settle a narrower record for single dictionary words in literary alphametics, or disprove what Keith believed at the time.
+
+### MK087 — Four characters, sixteen puzzles
+
+The payload is `L=-U` without display spaces. Subtracting 33 and reversing each byte gives `11010100 00111000 00110000 00101100`. The decoded values are `6, 5, 0, 3, 4, 0, 6, 0, 1, 3`; the final two zero bits are unused. The first value seeds A–G, and the rest fill the grid in row order:
+
+```text
+A B C D
+E F G E
+H C D I
+F J A C
+```
+
+Angles are clockwise; the mirror reverses each row before rotation. Each sum uses its three addends in grid order, so the arithmetic also records the full digit mapping. CP-SAT and direct enumeration of all (10!) assignments agreed on the counts, extrema, and uniqueness.
+
+| Orientation | Assignments before optimizing | Minimum | Maximum |
+|---|---:|---|---|
+| 0° | 14 | 3058 + 1791 + 2586 = **7435** | 3260 + 1971 + 4605 = **9836** |
+| 90° | 10 | 3791 + 2835 + 1468 = **8094** | 4673 + 1940 + 3259 = **9872** |
+| 180° | 9 | 2496 + 1725 + 3063 = **7284** | 4093 + 2846 + 1531 = **8470** |
+| 270° | 13 | 2051 + 1427 + 3618 = **7096** | 1802 + 2319 + 5726 = **9847** |
+| Mirror 0° | 17 | 1678 + 3053 + 2164 = **6895** | 2948 + 5635 + 1290 = **9873** |
+| Mirror 90° | 8 | 2486 + 5602 + 1297 = **9385** | 4657 + 3704 + 1492 = **9853** |
+| Mirror 180° | 24 | 3970 + 1086 + 2352 = **7408** | 3598 + 1820 + 4364 = **9782** |
+| Mirror 270° | 13 | 2085 + 1536 + 3472 = **7093** | 4857 + 3710 + 1294 = **9861** |
