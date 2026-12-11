@@ -40,7 +40,7 @@ Replay MK062–MK067: `g++ -O3 -std=c++20 benchmarks/keith_doubly_true.cpp -o /t
 | MK030 | Flatiana | solved | 3 + 32 + 3294825 + 379549 + 88748 + 82587 + 4 + 498 + 42 + 5877342 + 57395 + 573298 = 10354323 [A=3 C=9 E=8 F=1 I=4 L=0 N=2 R=7 T=5]; unique. |
 | MK031 | NICELY | solved | 2×7 + 3×73 + 2×71 + 5×8 + 83 + 81 + 5759 + 5839 + 397 + 389317 + 2×381 + 31759 + 31753 + 3185 + 15971 + 1599 = 486920 [A=7 C=6 E=9 I=8 L=2 N=4 R=5 S=3 T=1 Y=0]; unique. |
 | MK032 | FINALE | solved | 2×1 + 3×128 + 17 + 4×818 + 25 + 2552 + 257 + 2×52 + 3×618 + 6128 + 6126 + 617 + 2×658 + 3×652 + 6552 + 4×67558 + 755 = 302149 [A=1 D=8 E=9 F=3 I=0 L=4 N=2 O=5 S=6 T=7]; unique. |
-| MK033 | PLENIPOTENTIARIES | unsatisfiable | No assignment for the mirror’s spelling and addends, with or without allowing singleton zero. The changed poem on [Keith’s revised page](https://www.cadaeic.net/alphas.htm) is a separate instance. |
+| MK033 | PLENIPOTENTIARIES | unsatisfiable | No digit assignment for the mirror’s text as transcribed. [Spelling, tokenization, and search scope](#mk033--the-17-letter-poem-as-printed). |
 | MK034 | Palindromic near-miss | solved | 1 + 7502 + 4554 = 12057 [A=1 E=5 I=0 L=2 N=7 S=4]; 1 + 8503 + 4554 = 13058 [A=1 E=5 I=0 L=3 N=8 S=4]; 2 assignments total. |
 | MK035 | TROUBLE | solved | 2×798064 + 1936 = 1598064 [B=0 D=7 E=4 I=3 L=6 O=9 R=5 T=1 U=8]; unique. |
 | MK036 | CAUSE | solved | 625 + 903 + 9206 = 10734 [A=0 C=1 E=4 H=2 S=3 T=6 U=7 W=9 Y=5]; unique. |
@@ -55,30 +55,30 @@ Replay MK062–MK067: `g++ -O3 -std=c++20 benchmarks/keith_doubly_true.cpp -o /t
 | MK045 | Word square 180 degrees clockwise / maximize | solved | 5684 + 2751 + 1435 = 9870 [A=7 C=6 E=5 G=3 M=0 N=8 O=4 R=2 S=1 Y=9]; unique optimum among 18 assignments. |
 | MK046 | Word square 270 degrees clockwise / minimize | solved | 1635 + 3891 + 2054 = 7580 [A=1 C=9 E=5 G=6 M=7 N=3 O=8 R=4 S=0 Y=2]; unique optimum among 18 assignments. |
 | MK047 | Word square 270 degrees clockwise / maximize | solved | 1247 + 4651 + 3870 = 9768 [A=1 C=5 E=7 G=2 M=9 N=4 O=6 R=0 S=8 Y=3]; unique optimum among 18 assignments. |
-| MK048 | MYTH | refuted | 874 + 584 = 1458; the next equation HGF + JEF = EGFD has 14 assignments (J encodes 0). Without padding the next equation HGF + EF = EGFD has none. |
+| MK048 | MYTH | refuted | The seed is unique; stage two is not. [Transforms and two explicit solutions](#mk048-and-mk090--where-the-order-three-chain-breaks). |
 | MK049 | TREE | solved | 4561 + 561 = 5122 → 3832 + 832 = 4664 → 4554 + 554 = 5108 → 1724 + 724 = 2448; all four stages unique. Stage five has 75 assignments. |
 | MK050 | Digit mapping | unsolved | Definition; enforced by the solver, no problem to solve. |
 | MK051 | Leading digits | unsolved | Convention; enforced even for singleton words, as stated. |
 | MK052 | Decimal symbol bound | solved | An injection into a ten-element set has at most ten inputs. |
-| MK053 | Page-wide uniqueness | refuted | MK034 and MK038 each have two assignments; MK033 has none. |
+| MK053 | Page-wide uniqueness | refuted | MK034 and MK038 each have two assignments. [Counterexamples](#mk053--page-wide-uniqueness). |
 | MK054 | Smallest ten-symbol instance | unsolved | MK001 is unique and uses all ten digits; the source does not specify the size metric. |
 | MK055 | Construction meta-problem | unsolved | Broad construction program; no finite target specified. |
 | MK056 | Dudeney publication | unsolved | 1924 publication corroborated by Keith’s later paper; priority claim not established. |
-| MK057 | Elegance criterion | unsolved | Author’s aesthetic preference, not a mathematical proposition. |
+| MK057 | Elegance criterion | unsolved | Aesthetic preference: uniqueness is testable, but whether a puzzle is elegant, or its side condition feels contrived, depends on the reader. |
 | MK058 | Longest word | unsolved | Lower bound 67 letters: Keith’s prefix-extension example, [Extreme Alphametics, pp. 145–150](https://www.matsolin.com/vogeler/Proceedings_of_the_recreational_mathemat.pdf#page=153). Checked unique with C=5 E=3 I=6 L=2 N=9 O=7 T=4 V=1 W=8 Y=0. No maximum established; a lexicon is needed. |
 | MK059 | Planet list | unsolved | Historical planet classification; not a puzzle. |
 | MK060 | Doubly-true | unsolved | Definition; ordinary number-word totals checked for all 11 listed examples. |
-| MK061 | Genre origin | refuted | [Keith’s revised page](https://www.cadaeic.net/alphas.htm) credits Alan Wayne’s 1947 examples, rather than a first appearance in 1969; Kahan’s broader output not counted here. |
+| MK061 | Genre origin | refuted | Alan Wayne published a counterexample to the 1969 origin date in 1947. [Original publication and arithmetic](#mk061--the-1969-origin-date). |
 | MK062 | Smallest unique doubly-true sum | solved | Exhaustive partition enumeration finds zero unique instances for 2–10 and one for 11. |
-| MK063 | Unique doubly-true count below fifty | refuted | Found 252, not 266. Nonzero counts: 11→1, 20→13, 30→20, 40→94, 41→67, 42→57. Matches [Extreme Alphametics, pp. 145–150](https://www.matsolin.com/vogeler/Proceedings_of_the_recreational_mathemat.pdf#page=153), Table 1. |
-| MK064 | Longest known doubly-true example | unsolved | MK028 has 888 addends. This does not establish what else the author knew. |
-| MK065 | Largest known doubly-true result | unsolved | MK028 has literal sum 1000; the historical “known to author” claim is not independently testable. [Extreme Alphametics, pp. 145–150](https://www.matsolin.com/vogeler/Proceedings_of_the_recreational_mathemat.pdf#page=153) gives later examples well above it. |
+| MK063 | Unique doubly-true count below fifty | refuted | 252, not 266. [Per-sum counts and search scope](#mk063--252-not-266). |
+| MK064 | Longest known doubly-true example | unsolved | MK028 has 888 addends; the claim about what the author knew has the same evidentiary limit as [MK065](#mk065--largest-sum-the-author-knew). |
+| MK065 | Largest known doubly-true result | unsolved | Later examples exceed 1000; they do not establish what Keith knew when he wrote the page. [What would settle it](#mk065--largest-sum-the-author-knew). |
 | MK066 | Unique unique example below fifty | solved | Exactly one count of 1 below 50, at 11. See MK063 for the complete nonzero distribution. |
-| MK067 | Unique unique integer | refuted | Counterexample n=54: 2×THIRTEEN + NINE + 2×FOUR + 2×THREE + 5×ONE = FIFTYFOUR. Exactly one puzzle after enumerating 7,966 potentially feasible partitions; its unique digit sum is 2×90869224 + 4842 + 2×1756 + 2×90622 + 5×742 = 181931756. Number words sum to 54. |
+| MK067 | Unique unique integer | refuted | 54 is the first counterexample. [Witness and proof of both kinds of uniqueness](#mk067--why-54-is-a-counterexample). |
 | MK068 | Story of alphametics | unsolved | [Extreme Alphametics, pp. 145–150](https://www.matsolin.com/vogeler/Proceedings_of_the_recreational_mathemat.pdf#page=153) gives a narrative poem with a unique alphametic per line; that is not the requested per-sentence construction. |
 | MK069 | Sevvoth meter | unsolved | Perfect meter is not given an objective criterion. |
 | MK070 | Flatiana syllables | solved | 5 = 1+2+2; 7 = 1+2+2+1+1; 5 = 1+2+1+1, using ordinary English pronunciations. |
-| MK071 | Seventeen-letter word | refuted | The 17-letter token PLENIPOTENTIARIES really occurs, but the alleged record does not stand: see the verified 67-letter instance in MK058. MK033 as transcribed has no solution. |
+| MK071 | Seventeen-letter word | refuted | 17 is not a maximum if concatenated number names count as terms. [What the 67-letter example does and doesn’t establish](#mk071--the-17-letter-record). |
 | MK072 | Unique palindrome | solved | Mike Staniforth’s EMIT + A + MILE + LIMA = TIME, from [Keith’s revised page](https://www.cadaeic.net/alphas.htm), is a palindrome ignoring spaces and punctuation and uniquely gives 4278 + 6 + 2714 + 1726 = 8724. |
 | MK073 | Palindrome near-misses | unsolved | MK034 verified to have exactly two solutions; other examples in this claim are unspecified. |
 | MK074 | Exact literary quotations | solved | The two exact-quotation examples MK036 and MK037 both have one assignment. |
@@ -97,7 +97,57 @@ Replay MK062–MK067: `g++ -O3 -std=c++20 benchmarks/keith_doubly_true.cpp -o /t
 | MK087 | L=-U | unsolved | Puzzle statement not recovered from the linked reference. |
 | MK088 | Order-n transformation | unsolved | Definition; [Keith’s revised page](https://www.cadaeic.net/alphas.htm) explicitly uses A=0, …, J=9. The older page omits how to encode 0. A bijective relabeling does not change solution counts. |
 | MK089 | Transformation example | solved | 234² = 54756, and 54756 mod 1000 = 756. |
-| MK090 | Order-three uniqueness | refuted | MK048 stage two has 14 assignments with fixed-width decimal padding; it has zero without padding. Neither reading gives uniqueness. |
+| MK090 | Order-three uniqueness | refuted | Same failed uniqueness claim as MK048. [Stage-two evidence](#mk048-and-mk090--where-the-order-three-chain-breaks). |
 | MK091 | Order-four construction | solved | Four unique stages, then 75 assignments at stage five. See MK049. |
 | MK092 | Higher order | unsolved | Reverse search found no pure predecessor of TAR + STAR = TREE under the given suffix-square rule at widths 3,4,4. No higher-order example found. |
 | MK093 | More words | solved | Order 3 with four words: 2×AB + AA = BBC. 2×72 + 77 = 221 → 2×12 + 96 = 120 → 2×11 + 78 = 100; next stage has 14 assignments. |
+
+## Details on disputed entries
+
+### MK033 — The 17-letter poem as printed
+
+The [mirror](https://www.math.uni-bielefeld.de/~sillke/PUZZLES/ALPHAMETIC/alphametic-mike-keith.html#lit) supplies 22 addends, including `REINTERPRETATION` twice. The CSV strips apostrophes without splitting possessives and retains the printed spelling `SAPIENTAL`. There are ten symbols and six that cannot be zero, so the search covers (4 \times 9! = 1{,}451{,}520) legal assignments. None satisfies the sum; an independent CP-SAT encoding agrees. [Keith’s revised poem](https://www.cadaeic.net/alphas.htm) changes more than the spelling: it also adds `ORIENTATIONS`. The zero-solution finding applies to the mirror’s instance.
+
+### MK048 and MK090 — Where the order-three chain breaks
+
+The unique seed is `874 + 584 = 1458`. Squaring and retaining 3, 3, and 4 digits gives `876`, `056`, and `5764`. Relabeling digits gives `HGF + JEF = EGFD` if 0 is labeled J and 1–9 are labeled A–I. Two of its **14** solutions are `423 + 813 = 1236` and `523 + 713 = 1236`; H and J exchange values. The revised source’s A=0 through J=9 convention just renames the symbols.
+
+Dropping padding gives `HGF + EF = EGFD`, which has no solution. The left side is at most 1098, so the four-digit result must start with 10: E=1 and G=0. To reach 1000, H must be 9 (otherwise the left side is at most 998). But substituting E=1, G=0, and H=9 gives `910 + 2×F ≤ 928`. Neither convention yields a unique second stage.
+
+### MK053 — Page-wide uniqueness
+
+The [mirror’s introduction](https://www.math.uni-bielefeld.de/~sillke/PUZZLES/ALPHAMETIC/alphametic-mike-keith.html) says every presented alphametic is unique. MK034 is an exception the page itself flags: `7502 + 1 + 4554 = 12057` and `8503 + 1 + 4554 = 13058` both solve the palindrome. MK038 is a separate example: K and R each occur twice in the tens column of its addends and nowhere else, so swapping their digits preserves the sum and all digit rules. The two assignments yield the same total, 9694. The word-square variants do not contradict uniqueness **with** their stated objectives: each minimum and maximum is unique, though the underlying sums have multiple assignments.
+
+### MK061 — The 1969 origin date
+
+Alan Wayne’s [problem E751, *American Mathematical Monthly*, January 1947, p. 38](https://www.jstor.org/stable/2304929), is already doubly true: `FORTY + TEN + TEN = SIXTY` reads as `40 + 10 + 10 = 60` and has the unique digit solution `29786 + 850 + 850 = 31486`. [Keith’s revised page](https://www.cadaeic.net/alphas.htm) also credits Wayne’s earlier examples. This rules out 1969 as the genre’s first appearance; it does not establish the earliest example or dispute Kahan’s later contributions.
+
+### MK063 — 252, not 266
+
+For sums 2–49 there are **1,091,695** unordered partitions into at least two positive addends. The two necessary filters above leave **54,440** candidates. For each, the replay counts assignments only up to two: zero, one, or multiple is all that matters. The nonzero counts of puzzles with exactly one assignment are:
+
+| Sum | 11 | 20 | 30 | 40 | 41 | 42 |
+|---|---:|---:|---:|---:|---:|---:|
+| Unique puzzles | 1 | 13 | 20 | 94 | 67 | 57 |
+
+These sum to 252 and match [Keith’s later Table 1](https://www.matsolin.com/vogeler/Proceedings_of_the_recreational_mathemat.pdf#page=153). Including 50 would add 190, not 14, so the discrepancy is not explained by an inclusive cutoff. The source does not provide its 1994 candidate list or solver, so the cause of the earlier count is unknown.
+
+### MK065 — Largest sum the author knew
+
+MK028 really does sum to 1000 in number words: `2×19 + 4×10 + 5×9 + 877 = 1000`. That is separate from the substituted digit sum, 95,312,640. An **absolute** claim that no larger result exists is testable and false: [Keith’s later paper](https://matsolin.com/vogeler/Proceedings_of_the_recreational_mathemat.pdf#page=156) gives the example in MK058 whose number-name result is near (10^{305}). But the original wording limits the claim to what Keith knew **when he wrote it**. A later publication does not contradict that. A dated earlier example of a larger sum that Keith demonstrably knew about—for instance, one he had already published or discussed—could refute the historical claim. The available evidence does not establish that.
+
+### MK067 — Why 54 is a counterexample
+
+The conjecture concerns two different counts: a qualifying puzzle must have exactly **one digit assignment**, and there must be exactly **one qualifying puzzle** for that number-word result. Of the 386,154 partitions of 54 into at least two addends, 7,966 survive the two necessary filters. Exactly one qualifies:
+
+```text
+2×THIRTEEN + NINE + 2×FOUR + 2×THREE + 5×ONE = FIFTYFOUR
+2×13       + 9    + 2×4    + 2×3     + 5×1   = 54
+2×90869224 + 4842 + 2×1756 + 2×90622 + 5×742 = 181931756
+```
+
+The unique mapping is `E=2 F=1 H=0 I=8 N=4 O=7 R=6 T=9 U=5 Y=3`. Permuting addends does not create a new puzzle. No result below 54 other than 11 has a count of one: below 50 see MK063; at 50–53 the counts are 190, 26, 21, and 0. This is the first counterexample under these conventions, not a claim of discovery priority: [Keith’s later table](https://www.matsolin.com/vogeler/Proceedings_of_the_recreational_mathemat.pdf#page=153) already records one at 54.
+
+### MK071 — The 17-letter record
+
+`PLENIPOTENTIARIES` is 17 letters long, but the mirror’s equation does not establish a record because it has no solution (MK033). A verified 67-letter result term from [Keith’s later paper](https://matsolin.com/vogeler/Proceedings_of_the_recreational_mathemat.pdf#page=156) is the number-name prefix `NINETYNINECENTILLIONNINETYNINENONILLIONNINETYNINEOCTILLION` followed by `NINETYONE`. In the corresponding puzzle one addend has the same prefix and ends in `TWENTYTWO`; the other addends total 69 in number words. CP-SAT confirms the digit assignment in MK058 is unique. This beats 17 when number-name compounds are allowed as single terms, as they are for the doubly-true puzzles. It does not settle a narrower record for single dictionary words in literary alphametics, or disprove what Keith believed at the time.
