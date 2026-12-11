@@ -1,6 +1,6 @@
 # Mike Keith alphametics — logbook
 
-**66 solved · 6 refuted · 1 unsatisfiable · 2 unsolved** across 75 rows in [the CSV](mike_keith_alphametics.csv).
+**67 solved · 6 refuted · 1 unsatisfiable · 1 unsolved** across 75 rows in [the CSV](mike_keith_alphametics.csv).
 
 The 49 seed equations were enumerated under the [mirror’s rules](https://www.math.uni-bielefeld.de/~sillke/PUZZLES/ALPHAMETIC/alphametic-mike-keith.html): base ten, distinct symbols, no leading zero (even for single-letter words), and fixed digits reusable by symbols. An exact integer meet-in-the-middle enumeration agreed with CP-SAT on all seed counts. For the doubly-true claims, enumerate integer partitions (unordered addend multisets, at least two addends) of each result from 2 to 54. Discard a partition only if an addend word exceeds the result length or the combined alphabet exceeds ten letters; expand standard English number words without spaces or hyphens and test for exactly one digit assignment. All 54,440 surviving candidates below 50 were classified.
 
@@ -67,7 +67,7 @@ Replay the doubly-true counts (MK062, MK063, MK066, MK067): `g++ -O3 -std=c++20 
 | MK068 | Story of alphametics | solved | [A six-sentence story](#mk068--three-wishes); each sentence has exactly one digit assignment on its own. |
 | MK071 | Seventeen-letter word | refuted | 17 is not a maximum if concatenated number names count as terms. [What the 67-letter example does and doesn’t establish](#mk071--the-17-letter-record). |
 | MK072 | Unique palindrome | solved | Mike Staniforth’s EMIT + A + MILE + LIMA = TIME, from [Keith’s revised page](https://www.cadaeic.net/alphas.htm), is a palindrome ignoring spaces and punctuation and uniquely gives 4278 + 6 + 2714 + 1726 = 8724. |
-| MK073 | Palindrome near-misses | unsolved | MK034 verified to have exactly two solutions; other examples in this claim are unspecified. |
+| MK073 | Palindrome near-misses | solved | [Four verified palindromes with exactly two solutions](#mk073--palindromes-with-exactly-two-solutions), including one that uses all ten digits. Keith’s other examples are unnamed. |
 | MK074 | Exact literary quotations | solved | The two exact-quotation examples MK036 and MK037 both have one assignment. |
 | MK078 | Short-game notation | solved | 1.e4 e5 2.Bc4 a5 3.Qf3 h5 4.Qxf7# is legal. Swap a5 and h5 for the same position at White’s fourth turn. Qf3 takes the king-bishop pawn on f7; the bishop on c4 protects the queen. |
 | MK079 | Long-game properties | solved | The 25-ply line is legal and uniquely specified by the board and printed moves; the arithmetic also has one assignment (MK039). |
@@ -159,6 +159,21 @@ Column-by-column digit search and independent CP-SAT enumeration both found exac
 ### MK071 — The 17-letter record
 
 `PLENIPOTENTIARIES` is 17 letters long, but the mirror’s equation does not establish a record because it has no solution (MK033). A verified 67-letter result term from [Keith’s later paper](https://matsolin.com/vogeler/Proceedings_of_the_recreational_mathemat.pdf#page=156) is the number-name prefix `NINETYNINECENTILLIONNINETYNINENONILLIONNINETYNINEOCTILLION` followed by `NINETYONE`. In the corresponding puzzle one addend has the same prefix and ends in `TWENTYTWO`; the other addends total 69 in number words. CP-SAT confirms the digit assignment in MK058 is unique. This beats 17 when number-name compounds are allowed as single terms, as they are for the doubly-true puzzles. It does not settle a narrower record for single dictionary words in literary alphametics, or disprove what Keith believed at the time.
+
+### MK073 — Palindromes with exactly two solutions
+
+[Keith’s older page](https://www.math.uni-bielefeld.de/~sillke/PUZZLES/ALPHAMETIC/alphametic-mike-keith.html#lit) prints just one example, “Neil A. sees alien,” as MK034. Three more come from the [rec.puzzles palindrome archive](https://rec-puzzles.org/puzzles/language/english/sentences/palindromes.html). These establish the mathematical claim, but do not identify Keith’s unlisted examples; his [revised page](https://www.cadaeic.net/alphas.htm#lit) instead gives uniquely solvable palindromes (MK072).
+
+Each row reads the same backward once spaces and punctuation are removed. The final word is the sum and every preceding word is an addend. Decimal digit enumeration and CP-SAT agree on the following complete lists:
+
+| Palindrome | Both solutions, in word order |
+|---|---|
+| Neil A. sees alien. | 7502 + 1 + 4554 = 12057; 8503 + 1 + 4554 = 13058 |
+| Enid and Edna dine. | 3628 + 768 + 3867 = 8263; 4179 + 619 + 4916 = 9714 |
+| Mad as it is, it is Adam! | 910 + 13 + 25 + 23 + 25 + 23 = 1019; 912 + 13 + 74 + 73 + 74 + 73 = 1219 |
+| A new order began; a more Roman age bred Rowena. | 7 + 352 + 81451 + 65073 + 7 + 9815 + 18973 + 705 + 6154 = 182537; 7 + 352 + 91451 + 65073 + 7 + 8915 + 19873 + 705 + 6154 = 192537 |
+
+Rowena uses all ten digits. In the Neil example, the leading carry fixes A=1. If the units carry is 1, the tens and hundreds force I=9 and E=4 with no carry into the thousands; the units and thousands then give the impossible `2S=19`. With no units carry, I=0 and E=5. The units and thousands give S=4 and N=L+5, leaving only L=2 or L=3.
 
 ### MK080 — Two published DRAW chessametics
 
