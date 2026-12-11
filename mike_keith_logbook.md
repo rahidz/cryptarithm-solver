@@ -59,7 +59,7 @@ Replay the doubly-true counts (MK062, MK063, MK066, MK067): `g++ -O3 -std=c++20 
 | MK049 | TREE | solved | 4561 + 561 = 5122 → 3832 + 832 = 4664 → 4554 + 554 = 5108 → 1724 + 724 = 2448; all four stages unique. Stage five has 75 assignments. |
 | MK053 | Page-wide uniqueness | refuted | MK034 and MK038 each have two assignments. [Counterexamples](#mk053--page-wide-uniqueness). |
 | MK054 | Smallest ten-symbol instance | solved | Minimum **12 digit-symbol positions** across addends and result. [Exhaustive lower bound](#mk054--minimum-size-is-12). |
-| MK058 | Longest word | unsolved | [Limen’s 14-letter result with two addends](#mk058--limens-two-addend-example); Keith’s [67-letter compound number name](#mk071--the-17-letter-record) also works. No maximum established. |
+| MK058 | Longest word | unsolved | [Two constructions by Limen with 14-letter results](#mk058--limens-two-addend-examples), one with all three words 14 letters long. Keith’s [67-letter compound number name](#mk071--the-17-letter-record) also works. |
 | MK062 | Smallest unique doubly-true sum | solved | Exhaustive partition enumeration finds zero unique instances for 2–10 and one for 11. |
 | MK063 | Unique doubly-true count below fifty | refuted | 252, not 266. [Per-sum counts and search scope](#mk063--252-not-266). |
 | MK066 | Unique unique example below fifty | solved | Exactly one count of 1 below 50, at 11. See MK063 for the complete nonzero distribution. |
@@ -117,16 +117,25 @@ Patterns are counted before removing any remaining symmetries among equal-width 
 
 Replay the lower bound: `g++ -O3 -std=c++20 benchmarks/keith_minimum.cpp -o /tmp/keith_minimum && /tmp/keith_minimum`.
 
-### MK058 — Limen’s two-addend example
+### MK058 — Limen’s two-addend examples
 
-**Constructed by Limen:** `RETINOSCOPIST + TOTIPOTENCIES = NOREPINEPHRINE`. The words are 13, 13, and 14 letters long. CP-SAT found exactly one solution, using all ten digits:
+Both were constructed by **Limen**. Each has exactly one solution, using all ten digits.
+
+`RETINOSCOPIST + TOTIPOTENCIES = NOREPINEPHRINE` (13, 13, 14 letters):
 
 ```text
 4369107508976 + 6069806315937 = 10438913824913
 C=5 E=3 H=2 I=9 N=1 O=0 P=8 R=4 S=7 T=6
 ```
 
-This is a two-addend construction with single words, not an upper bound on word length. Keith’s 67-letter compound number name under MK071 was checked with `C=5 E=3 I=6 L=2 N=9 O=7 T=4 V=1 W=8 Y=0`.
+`NONASSOCIATION + RATIOCINATIONS = PROTOHISTORIAN` (14, 14, 14 letters):
+
+```text
+39320097426493 + 12649743264930 = 51969840691423
+A=2 C=7 H=8 I=4 N=3 O=9 P=5 R=1 S=0 T=6
+```
+
+No maximum has been established. Keith’s 67-letter compound number name under MK071 was checked with `C=5 E=3 I=6 L=2 N=9 O=7 T=4 V=1 W=8 Y=0`.
 
 ### MK063 — 252, not 266
 
