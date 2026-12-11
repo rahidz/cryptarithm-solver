@@ -1,10 +1,10 @@
 # Mike Keith alphametics — logbook
 
-**66 solved · 7 refuted · 1 unsatisfiable · 19 unsolved** across 93 rows in [the CSV](mike_keith_alphametics.csv).
+**63 solved · 6 refuted · 1 unsatisfiable · 5 unsolved** across 75 rows in [the CSV](mike_keith_alphametics.csv).
 
 The 49 seed equations were enumerated under the [mirror’s rules](https://www.math.uni-bielefeld.de/~sillke/PUZZLES/ALPHAMETIC/alphametic-mike-keith.html): base ten, distinct symbols, no leading zero (even for single-letter words), and fixed digits reusable by symbols. An exact integer meet-in-the-middle enumeration agreed with CP-SAT on all seed counts. For the doubly-true claims, enumerate integer partitions (unordered addend multisets, at least two addends) of each result from 2 to 54. Discard a partition only if an addend word exceeds the result length or the combined alphabet exceeds ten letters; expand standard English number words without spaces or hyphens and test for exactly one digit assignment. All 54,440 surviving candidates below 50 were classified.
 
-Replay MK062–MK067: `g++ -O3 -std=c++20 benchmarks/keith_doubly_true.cpp -o /tmp/keith_doubly_true && /tmp/keith_doubly_true`. Columns are result, candidates tested, unique puzzles, cumulative unique puzzles, and (when there is exactly one) its number-word addends.
+Replay the doubly-true counts (MK062, MK063, MK066, MK067): `g++ -O3 -std=c++20 benchmarks/keith_doubly_true.cpp -o /tmp/keith_doubly_true && /tmp/keith_doubly_true`. Columns are result, candidates tested, unique puzzles, cumulative unique puzzles, and (when there is exactly one) its number-word addends.
 
 | ID | Entry | Status | Result |
 |---|---|---|---|
@@ -35,7 +35,7 @@ Replay MK062–MK067: `g++ -O3 -std=c++20 benchmarks/keith_doubly_true.cpp -o /t
 | MK025 | Doubly-true FORTYTWO (8) | solved | 42415114 + 3×841 + 56275114 + 56711 + 2×538 = 98750538 [E=1 F=9 H=6 I=2 N=4 O=8 R=7 T=5 W=3 Y=0]; unique. |
 | MK026 | Doubly-true FORTY (9) | solved | 7804 + 24×859 + 4×12499 = 78416 [E=9 F=7 H=2 N=5 O=8 R=4 T=1 U=0 Y=6]; unique. |
 | MK027 | Doubly-true FORTYONE (10) | solved | 43896115 + 22×351 + 62911 + 603 = 43967351 [E=1 F=4 H=2 N=5 O=3 R=9 T=6 U=8 W=0 Y=7]; unique. |
-| MK028 | Doubly-true THOUSAND (11) | solved | 5×4748 + 2×47489884 + 877×348 + 4×984 = 95312640 [A=6 D=0 E=8 H=5 I=7 N=4 O=3 S=2 T=9 U=1]; unique. |
+| MK028 | Doubly-true THOUSAND (11) | solved | 5×4748 + 2×47489884 + 877×348 + 4×984 = 95312640 [A=6 D=0 E=8 H=5 I=7 N=4 O=3 S=2 T=9 U=1]; unique. The 888 addends sum to 1,000 when read as number words. |
 | MK029 | Sevvoth | solved | 2×265 + 2×21 + 29 + 57956 + 2×356471 + 2×7526 + 7519 + 74693 + 47 + 6519 + 152 + 1557 + 2×13465 + 174651 + 1426 + 19261 + 194751 + 927 + 957 + 9567 + 95671 + 93565 + 93655 + 94 = 1588493 [A=2 E=5 H=3 N=7 O=4 R=6 S=1 T=9 V=8]; unique. |
 | MK030 | Flatiana | solved | 3 + 32 + 3294825 + 379549 + 88748 + 82587 + 4 + 498 + 42 + 5877342 + 57395 + 573298 = 10354323 [A=3 C=9 E=8 F=1 I=4 L=0 N=2 R=7 T=5]; unique. |
 | MK031 | NICELY | solved | 2×7 + 3×73 + 2×71 + 5×8 + 83 + 81 + 5759 + 5839 + 397 + 389317 + 2×381 + 31759 + 31753 + 3185 + 15971 + 1599 = 486920 [A=7 C=6 E=9 I=8 L=2 N=4 R=5 S=3 T=1 Y=0]; unique. |
@@ -57,34 +57,18 @@ Replay MK062–MK067: `g++ -O3 -std=c++20 benchmarks/keith_doubly_true.cpp -o /t
 | MK047 | Word square 270 degrees clockwise / maximize | solved | 1247 + 4651 + 3870 = 9768 [A=1 C=5 E=7 G=2 M=9 N=4 O=6 R=0 S=8 Y=3]; unique optimum among 18 assignments. |
 | MK048 | MYTH | refuted | The seed is unique; stage two is not. [Transforms and two explicit solutions](#mk048-and-mk090--where-the-order-three-chain-breaks). |
 | MK049 | TREE | solved | 4561 + 561 = 5122 → 3832 + 832 = 4664 → 4554 + 554 = 5108 → 1724 + 724 = 2448; all four stages unique. Stage five has 75 assignments. |
-| MK050 | Digit mapping | unsolved | Definition; enforced by the solver, no problem to solve. |
-| MK051 | Leading digits | unsolved | Convention; enforced even for singleton words, as stated. |
-| MK052 | Decimal symbol bound | solved | An injection into a ten-element set has at most ten inputs. |
 | MK053 | Page-wide uniqueness | refuted | MK034 and MK038 each have two assignments. [Counterexamples](#mk053--page-wide-uniqueness). |
 | MK054 | Smallest ten-symbol instance | solved | Minimum **12 digit-symbol positions** across addends and result. [Exhaustive lower bound](#mk054--minimum-size-is-12). |
-| MK055 | Construction meta-problem | unsolved | Broad construction program; no finite target specified. |
-| MK056 | Dudeney publication | unsolved | 1924 publication corroborated by Keith’s later paper; priority claim not established. |
-| MK057 | Elegance criterion | unsolved | Aesthetic preference: uniqueness is testable, but whether a puzzle is elegant, or its side condition feels contrived, depends on the reader. |
 | MK058 | Longest word | unsolved | Lower bound 67 letters: Keith’s prefix-extension example, [Extreme Alphametics, pp. 145–150](https://www.matsolin.com/vogeler/Proceedings_of_the_recreational_mathemat.pdf#page=153). Checked unique with C=5 E=3 I=6 L=2 N=9 O=7 T=4 V=1 W=8 Y=0. No maximum established; a lexicon is needed. |
-| MK059 | Planet list | unsolved | Historical planet classification; not a puzzle. |
-| MK060 | Doubly-true | unsolved | Definition; ordinary number-word totals checked for all 11 listed examples. |
-| MK061 | Genre origin | refuted | Alan Wayne published a counterexample to the 1969 origin date in 1947. [Original publication and arithmetic](#mk061--the-1969-origin-date). |
 | MK062 | Smallest unique doubly-true sum | solved | Exhaustive partition enumeration finds zero unique instances for 2–10 and one for 11. |
 | MK063 | Unique doubly-true count below fifty | refuted | 252, not 266. [Per-sum counts and search scope](#mk063--252-not-266). |
-| MK064 | Longest known doubly-true example | unsolved | MK028 has 888 addends; the claim about what the author knew has the same evidentiary limit as [MK065](#mk065--largest-sum-the-author-knew). |
-| MK065 | Largest known doubly-true result | unsolved | Later examples exceed 1000; they do not establish what Keith knew when he wrote the page. [What would settle it](#mk065--largest-sum-the-author-knew). |
 | MK066 | Unique unique example below fifty | solved | Exactly one count of 1 below 50, at 11. See MK063 for the complete nonzero distribution. |
 | MK067 | Unique unique integer | refuted | 54 is the first counterexample. [Witness and proof of both kinds of uniqueness](#mk067--why-54-is-a-counterexample). |
 | MK068 | Story of alphametics | solved | [A six-sentence story](#mk068--three-wishes); each sentence has exactly one digit assignment on its own. |
-| MK069 | Sevvoth meter | unsolved | Perfect meter is not given an objective criterion. |
-| MK070 | Flatiana syllables | solved | 5 = 1+2+2; 7 = 1+2+2+1+1; 5 = 1+2+1+1, using ordinary English pronunciations. |
 | MK071 | Seventeen-letter word | refuted | 17 is not a maximum if concatenated number names count as terms. [What the 67-letter example does and doesn’t establish](#mk071--the-17-letter-record). |
 | MK072 | Unique palindrome | solved | Mike Staniforth’s EMIT + A + MILE + LIMA = TIME, from [Keith’s revised page](https://www.cadaeic.net/alphas.htm), is a palindrome ignoring spaces and punctuation and uniquely gives 4278 + 6 + 2714 + 1726 = 8724. |
 | MK073 | Palindrome near-misses | unsolved | MK034 verified to have exactly two solutions; other examples in this claim are unspecified. |
 | MK074 | Exact literary quotations | solved | The two exact-quotation examples MK036 and MK037 both have one assignment. |
-| MK075 | Macbeth adaptation | unsolved | The source gives the late-1970s date; composition date not independently verified. |
-| MK076 | First published chessametic | unsolved | Citation supplied; publication priority not checked in this pass. |
-| MK077 | Fixed digits | unsolved | Rule, not a puzzle. Applied to both chess sums. |
 | MK078 | Short-game notation | solved | 1.e4 e5 2.Bc4 a5 3.Qf3 h5 4.Qxf7# is legal. Swap a5 and h5 for the same position at White’s fourth turn. Qf3 takes the king-bishop pawn on f7; the bishop on c4 protects the queen. |
 | MK079 | Long-game properties | solved | The 25-ply line is legal and uniquely specified by the board and printed moves; the arithmetic also has one assignment (MK039). |
 | MK080 | Draw chessametic | unsolved | No move sequence provided. |
@@ -95,8 +79,6 @@ Replay MK062–MK067: `g++ -O3 -std=c++20 benchmarks/keith_doubly_true.cpp -o /t
 | MK085 | Horizontal and vertical words | solved | Keith’s 5×5 word square from [Extreme Alphametics, pp. 145–150](https://www.matsolin.com/vogeler/Proceedings_of_the_recreational_mathemat.pdf#page=153): BROOM / AORTA / BATTS / ACHES / SHORE. Columns: BABAS / ROACH / ORTHO / OTTER / MASSE. Verified unique in each reading: 29553 + 15961 + 21668 + 17408 = 84590; 26269 + 31647 + 13571 + 15503 = 86990. |
 | MK086 | Unique without optimization | solved | Under the per-rotation reading (each rotation unique without optimization), the MK084 grid works. Clockwise numeric sums: 10047 + 18388 + 28569 + 39968 = 96972; 27988 + 12440 + 22670 + 31145 = 94243; 38242 + 14225 + 24013 + 11516 = 87996; 10706 + 40331 + 28577 + 20073 = 99687. The four assignments are different; this is not a shared-mapping construction. |
 | MK087 | L=-U | solved | Decodes to ABCD / EFGE / HCDI / FJAC. [All 16 extrema](#mk087--four-characters-sixteen-puzzles) are unique. |
-| MK088 | Order-n transformation | unsolved | Definition; [Keith’s revised page](https://www.cadaeic.net/alphas.htm) explicitly uses A=0, …, J=9. The older page omits how to encode 0. A bijective relabeling does not change solution counts. |
-| MK089 | Transformation example | solved | 234² = 54756, and 54756 mod 1000 = 756. |
 | MK090 | Order-three uniqueness | refuted | Same failed uniqueness claim as MK048. [Stage-two evidence](#mk048-and-mk090--where-the-order-three-chain-breaks). |
 | MK091 | Order-four construction | solved | Four unique stages, then 75 assignments at stage five. See MK049. |
 | MK092 | Higher order | unsolved | Reverse search found no pure predecessor of TAR + STAR = TREE under the given suffix-square rule at widths 3,4,4. No higher-order example found. |
@@ -135,10 +117,6 @@ Patterns are counted before removing any remaining symmetries among equal-width 
 
 Replay the lower bound: `g++ -O3 -std=c++20 benchmarks/keith_minimum.cpp -o /tmp/keith_minimum && /tmp/keith_minimum`.
 
-### MK061 — The 1969 origin date
-
-Alan Wayne’s [problem E751, *American Mathematical Monthly*, January 1947, p. 38](https://www.jstor.org/stable/2304929), is already doubly true: `FORTY + TEN + TEN = SIXTY` reads as `40 + 10 + 10 = 60` and has the unique digit solution `29786 + 850 + 850 = 31486`. [Keith’s revised page](https://www.cadaeic.net/alphas.htm) also credits Wayne’s earlier examples. This rules out 1969 as the genre’s first appearance; it does not establish the earliest example or dispute Kahan’s later contributions.
-
 ### MK063 — 252, not 266
 
 For sums 2–49 there are **1,091,695** unordered partitions into at least two positive addends. The two necessary filters above leave **54,440** candidates. For each, the replay counts assignments only up to two: zero, one, or multiple is all that matters. The nonzero counts of puzzles with exactly one assignment are:
@@ -148,10 +126,6 @@ For sums 2–49 there are **1,091,695** unordered partitions into at least two p
 | Unique puzzles | 1 | 13 | 20 | 94 | 67 | 57 |
 
 These sum to 252 and match [Keith’s later Table 1](https://www.matsolin.com/vogeler/Proceedings_of_the_recreational_mathemat.pdf#page=153). Including 50 would add 190, not 14, so the discrepancy is not explained by an inclusive cutoff. The source does not provide its 1994 candidate list or solver, so the cause of the earlier count is unknown.
-
-### MK065 — Largest sum the author knew
-
-MK028 really does sum to 1000 in number words: `2×19 + 4×10 + 5×9 + 877 = 1000`. That is separate from the substituted digit sum, 95,312,640. An **absolute** claim that no larger result exists is testable and false: [Keith’s later paper](https://matsolin.com/vogeler/Proceedings_of_the_recreational_mathemat.pdf#page=156) gives the example in MK058 whose number-name result is near (10^{305}). But the original wording limits the claim to what Keith knew **when he wrote it**. A later publication does not contradict that. A dated earlier example of a larger sum that Keith demonstrably knew about—for instance, one he had already published or discussed—could refute the historical claim. The available evidence does not establish that.
 
 ### MK067 — Why 54 is a counterexample
 
@@ -222,3 +196,7 @@ Angles are clockwise; the mirror reverses each row before rotation. Each sum use
 | Mirror 90° | 8 | 2486 + 5602 + 1297 = **9385** | 4657 + 3704 + 1492 = **9853** |
 | Mirror 180° | 24 | 3970 + 1086 + 2352 = **7408** | 3598 + 1820 + 4364 = **9782** |
 | Mirror 270° | 13 | 2085 + 1536 + 3472 = **7093** | 4857 + 3710 + 1294 = **9861** |
+
+### Historical note on doubly-true puzzles
+
+Alan Wayne’s [problem E751, *American Mathematical Monthly*, January 1947, p. 38](https://www.jstor.org/stable/2304929), is already doubly true: `FORTY + TEN + TEN = SIXTY` reads as `40 + 10 + 10 = 60` and has the unique digit solution `29786 + 850 + 850 = 31486`. [Keith’s revised page](https://www.cadaeic.net/alphas.htm) also credits Wayne’s earlier examples. This rules out 1969 as the genre’s first appearance; it does not establish the earliest example or dispute Kahan’s later contributions.
