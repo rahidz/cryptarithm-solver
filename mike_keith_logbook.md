@@ -1,6 +1,6 @@
-# Mike Keith alphametics — pass 1 (2026-12-10)
+# Mike Keith alphametics — logbook
 
-**63 solved · 7 refuted · 1 unsatisfiable · 22 unchanged** across 93 rows in [the CSV](mike_keith_alphametics.csv).
+**64 solved · 7 refuted · 1 unsatisfiable · 21 unsolved** across 93 rows in [the CSV](mike_keith_alphametics.csv).
 
 The 49 seed equations were enumerated under the [mirror’s rules](https://www.math.uni-bielefeld.de/~sillke/PUZZLES/ALPHAMETIC/alphametic-mike-keith.html): base ten, distinct symbols, no leading zero (even for single-letter words), and fixed digits reusable by symbols. An exact integer meet-in-the-middle enumeration agreed with CP-SAT on all seed counts. For the doubly-true claims, enumerate integer partitions (unordered addend multisets, at least two addends) of each result from 2 to 54. Discard a partition only if an addend word exceeds the result length or the combined alphabet exceeds ten letters; expand standard English number words without spaces or hyphens and test for exactly one digit assignment. All 54,440 surviving candidates below 50 were classified.
 
@@ -61,7 +61,7 @@ Replay MK062–MK067: `g++ -O3 -std=c++20 benchmarks/keith_doubly_true.cpp -o /t
 | MK051 | Leading digits | unsolved | Convention; enforced even for singleton words, as stated. |
 | MK052 | Decimal symbol bound | solved | An injection into a ten-element set has at most ten inputs. |
 | MK053 | Page-wide uniqueness | refuted | MK034 and MK038 each have two assignments. [Counterexamples](#mk053--page-wide-uniqueness). |
-| MK054 | Smallest ten-symbol instance | unsolved | MK001 is unique and uses all ten digits; the source does not specify the size metric. |
+| MK054 | Smallest ten-symbol instance | solved | Minimum **12 digit-symbol positions** across addends and result. [Exhaustive lower bound](#mk054--minimum-size-is-12). |
 | MK055 | Construction meta-problem | unsolved | Broad construction program; no finite target specified. |
 | MK056 | Dudeney publication | unsolved | 1924 publication corroborated by Keith’s later paper; priority claim not established. |
 | MK057 | Elegance criterion | unsolved | Aesthetic preference: uniqueness is testable, but whether a puzzle is elegant, or its side condition feels contrived, depends on the reader. |
@@ -102,7 +102,7 @@ Replay MK062–MK067: `g++ -O3 -std=c++20 benchmarks/keith_doubly_true.cpp -o /t
 | MK092 | Higher order | unsolved | Reverse search found no pure predecessor of TAR + STAR = TREE under the given suffix-square rule at widths 3,4,4. No higher-order example found. |
 | MK093 | More words | solved | Order 3 with four words: 2×AB + AA = BBC. 2×72 + 77 = 221 → 2×12 + 96 = 120 → 2×11 + 78 = 100; next stage has 14 assignments. |
 
-## Details on disputed entries
+## Detailed results
 
 ### MK033 — The 17-letter poem as printed
 
@@ -117,6 +117,23 @@ Dropping padding gives `HGF + EF = EGFD`, which has no solution. The left side i
 ### MK053 — Page-wide uniqueness
 
 The [mirror’s introduction](https://www.math.uni-bielefeld.de/~sillke/PUZZLES/ALPHAMETIC/alphametic-mike-keith.html) says every presented alphametic is unique. MK034 is an exception the page itself flags: `7502 + 1 + 4554 = 12057` and `8503 + 1 + 4554 = 13058` both solve the palindrome. MK038 is a separate example: K and R each occur twice in the tens column of its addends and nowhere else, so swapping their digits preserves the sum and all digit rules. The two assignments yield the same total, 9694. The word-square variants do not contradict uniqueness **with** their stated objectives: each minimum and maximum is unique, though the underlying sums have multiple assignments.
+
+### MK054 — Minimum size is 12
+
+Count every written digit-symbol position, including repeats, across the addends and result. Consider ordinary decimal addition with at least two positive addends, ten distinct symbols, no printed digits, and no leading zero, even on a one-symbol word. The [source](https://www.math.uni-bielefeld.de/~sillke/PUZZLES/ALPHAMETIC/alphametic-mike-keith.html) says “smallest” without defining the metric.
+
+**Upper bound:** `ALPH + .A. = METIC` occupies `4 + 3 + 5 = 12` positions. Its only solution is `9864 + 393 = 10257`, with the period mapped to 3. It uses every digit.
+
+**Lower bound:** Fewer than ten positions cannot contain ten symbols. At ten positions all symbols are singletons; at eleven exactly one pair of positions shares a symbol. Sort the addend widths (addition is commutative) and enumerate all positive width lists with at least two addends, no addend wider than the result, and the given total size. For each width list and possible repeated pair, test the digit bijections. A position contributes its power of ten with a plus sign for an addend or minus for the result. A repeated symbol gets the sum of its two coefficients and is forbidden zero if either position leads a word. Count only up to two solutions.
+
+| Positions | Width lists with result width | Patterns tested | No solution | Unique | Multiple |
+|---:|---:|---:|---:|---:|---:|
+| 10 | 36 | 36 | 24 | 0 | 12 |
+| 11 | 50 | 2,750 | 1,888 | 0 | 862 |
+
+Patterns are counted before removing any remaining symmetries among equal-width addends. An independent check generated actual addends, computed their sums, and grouped by the position of the repeated digit; it reproduced the table. CP-SAT independently checked the 12-position witness.
+
+Replay the lower bound: `g++ -O3 -std=c++20 benchmarks/keith_minimum.cpp -o /tmp/keith_minimum && /tmp/keith_minimum`.
 
 ### MK061 — The 1969 origin date
 
