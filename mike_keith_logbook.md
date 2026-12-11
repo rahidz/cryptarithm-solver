@@ -1,6 +1,6 @@
 # Mike Keith alphametics — logbook
 
-**63 solved · 6 refuted · 1 unsatisfiable · 5 unsolved** across 75 rows in [the CSV](mike_keith_alphametics.csv).
+**64 solved · 6 refuted · 1 unsatisfiable · 4 unsolved** across 75 rows in [the CSV](mike_keith_alphametics.csv).
 
 The 49 seed equations were enumerated under the [mirror’s rules](https://www.math.uni-bielefeld.de/~sillke/PUZZLES/ALPHAMETIC/alphametic-mike-keith.html): base ten, distinct symbols, no leading zero (even for single-letter words), and fixed digits reusable by symbols. An exact integer meet-in-the-middle enumeration agreed with CP-SAT on all seed counts. For the doubly-true claims, enumerate integer partitions (unordered addend multisets, at least two addends) of each result from 2 to 54. Discard a partition only if an addend word exceeds the result length or the combined alphabet exceeds ten letters; expand standard English number words without spaces or hyphens and test for exactly one digit assignment. All 54,440 surviving candidates below 50 were classified.
 
@@ -72,7 +72,7 @@ Replay the doubly-true counts (MK062, MK063, MK066, MK067): `g++ -O3 -std=c++20 
 | MK078 | Short-game notation | solved | 1.e4 e5 2.Bc4 a5 3.Qf3 h5 4.Qxf7# is legal. Swap a5 and h5 for the same position at White’s fourth turn. Qf3 takes the king-bishop pawn on f7; the bishop on c4 protects the queen. |
 | MK079 | Long-game properties | solved | The 25-ply line is legal and uniquely specified by the board and printed moves; the arithmetic also has one assignment (MK039). |
 | MK080 | Draw chessametic | unsolved | No move sequence provided. |
-| MK081 | Branching chess problem | unsolved | [Four-piece mate-in-two works in coordinate notation](#mk081--coordinate-notation-construction); Keith-style descriptive notation remains open. |
+| MK081 | Branching chess problem | solved | [Two descriptive-notation constructions](#mk081--branching-chessametics): one with three different mates and three different totals, and a four-piece version with Keith’s `BOOHOO`. |
 | MK082 | Other games | solved | Keith’s checkers example on [Keith’s revised page](https://www.cadaeic.net/alphas.htm): G1-H2 + E3XG1 + C1XC5 = CURSES; unique numeric sum 61202 + 73361 + 11315 = 145878. |
 | MK083 | Four-rotation square | solved | All eight min/max variants have unique optima; underlying per-rotation counts 8, 9, 18, 18. |
 | MK084 | Larger squares | solved | Keith’s 5×5 grid from [Extreme Alphametics, pp. 145–150](https://www.matsolin.com/vogeler/Proceedings_of_the_recreational_mathemat.pdf#page=153): ABBCD / AEFEE / GEHIJ / FJJIE / JIJDG (ten symbols relabeled). Each rotation already has a unique solution, so each has a unique min and max. |
@@ -160,18 +160,30 @@ Column-by-column digit search and independent CP-SAT enumeration both found exac
 
 `PLENIPOTENTIARIES` is 17 letters long, but the mirror’s equation does not establish a record because it has no solution (MK033). A verified 67-letter result term from [Keith’s later paper](https://matsolin.com/vogeler/Proceedings_of_the_recreational_mathemat.pdf#page=156) is the number-name prefix `NINETYNINECENTILLIONNINETYNINENONILLIONNINETYNINEOCTILLION` followed by `NINETYONE`. In the corresponding puzzle one addend has the same prefix and ends in `TWENTYTWO`; the other addends total 69 in number words. CP-SAT confirms the digit assignment in MK058 is unique. This beats 17 when number-name compounds are allowed as single terms, as they are for the doubly-true puzzles. It does not settle a narrower record for single dictionary words in literary alphametics, or disprove what Keith believed at the time.
 
-### MK081 — Coordinate notation construction
+### MK081 — Branching chessametics
 
-White: king c3, queen h8. Black: king c1, pawn h2. White to move and mate in two. FEN: `7Q/8/8/8/8/2K5/7p/2k5 w - - 0 1`.
+Both diagrams are **White to play and mate in two**. In each, there is no mate in one, exactly one key (neither a check nor a capture), and a different, unique mating move for every legal Black reply.
 
-Exhaustive legal-move enumeration found no mate in one and exactly one key, **1.Qxh2!**. Each of Black’s two legal replies has exactly one mating response. Write each move as its uppercase from-square followed by its to-square, retaining the printed digits; use `IWIN` as the sum.
+Use full English descriptive file names and count ranks from the mover’s side. Each line gives three addends: the key, Black’s reply, and the mate. Following [Keith’s chessametic rules](https://www.math.uni-bielefeld.de/~sillke/PUZZLES/ALPHAMETIC/alphametic-mike-keith.html#chess), the printed ranks stay fixed without reserving their digits. The letters, hyphen, and capture sign `x` are digit symbols; check and mate annotations are omitted. Symbols have distinct digits, leading zeros are forbidden, and each branch is solved independently.
 
-| Line | Alphametic | Unique digit sum |
+**Three branches — “Too bad!”** White: Kf3, Qf7, Bd1. Black: Kf1, pawn h6. FEN: `8/5Q2/7p/8/8/5K2/8/3B1k2 w - - 0 1`. The only key is **1.Qa2!**. The pawn gives Black a third reply; the bishop prevents the extra mates `Qb1#` and `Qa1#` in that branch by blocking the queen’s line to f1.
+
+| After 1.Qa2 | Alphametic | Only solution |
 |---|---|---|
-| 1.Qxh2 Kd1 2.Qd2# | `H8H2 + C1D1 + H2D2 = IWIN` | 1812 + 4181 + 1282 = 7275 |
-| 1.Qxh2 Kb1 2.Qb2# | `H8H2 + C1B1 + H2B2 = IWIN` | 1812 + 4181 + 1282 = 7275 |
+| 1…Ke1 2.Qe2# | `Q-QR2 + K-K8 + Q-K2 = TOOBAD` | 85842 + 6568 + 8562 = 100972 |
+| 1…Kg1 2.Qg2# | `Q-QR2 + K-KN8 + Q-KN2 = TOOBAD` | 59532 + 69608 + 59602 = 188742 |
+| 1…h5 2.Qf2# | `Q-QR2 + P-KR4 + Q-KB2 = TOOBAD` | 45492 + 75394 + 45322 = 166208 |
 
-Exhaustive digit assignment gives one solution per line: `H=1 C=4 I=7 W=2 N=5`, with `D=8` or `B=8` respectively. The two sums are isomorphic by renaming D to B. This is a partial result; a construction using Keith’s descriptive notation is still missing. Non-isomorphic branch sums would be a stronger result.
+**Four pieces — “Boo hoo!”** White: Kc2, Rb7. Black: Ka1, pawn a4. FEN: `8/1R6/8/8/p7/8/2K5/k7 w - - 0 1`. The only key is **1.Ra7!**. Black’s own pawn initially blocks the rook’s check; either Black move lets the rook take the pawn with mate.
+
+| After 1.Ra7 | Alphametic | Only solution |
+|---|---|---|
+| 1…Ka2 2.Rxa4# | `R-QR7 + K-QR7 + RxP = BOOHOO` | 25327 + 75327 + 246 = 100900 |
+| 1…a3 2.Rxa3# | `R-QR7 + P-QR6 + RxP = BOOHOO` | 25327 + 75326 + 247 = 100900 |
+
+The addend widths or printed ranks distinguish every branch, even if symbols are renamed and addends reordered. The four-piece version keeps the same result value: Black’s move trades one unit between two addends. In the three-branch version even the numeric totals differ.
+
+Replay: `uv run --no-project benchmarks/keith_chessametic.py`. The [checker](benchmarks/keith_chessametic.py) replays a legal game from the initial array to each diagram, checks every candidate key and reply, and enumerates digit assignments. The workbench’s CP-SAT solver independently confirms one solution per line.
 
 ### MK087 — Four characters, sixteen puzzles
 
