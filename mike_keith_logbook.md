@@ -1,6 +1,6 @@
 # Mike Keith alphametics — logbook
 
-**64 solved · 6 refuted · 1 unsatisfiable · 4 unsolved** across 75 rows in [the CSV](mike_keith_alphametics.csv).
+**65 solved · 6 refuted · 1 unsatisfiable · 3 unsolved** across 75 rows in [the CSV](mike_keith_alphametics.csv).
 
 The 49 seed equations were enumerated under the [mirror’s rules](https://www.math.uni-bielefeld.de/~sillke/PUZZLES/ALPHAMETIC/alphametic-mike-keith.html): base ten, distinct symbols, no leading zero (even for single-letter words), and fixed digits reusable by symbols. An exact integer meet-in-the-middle enumeration agreed with CP-SAT on all seed counts. For the doubly-true claims, enumerate integer partitions (unordered addend multisets, at least two addends) of each result from 2 to 54. Discard a partition only if an addend word exceeds the result length or the combined alphabet exceeds ten letters; expand standard English number words without spaces or hyphens and test for exactly one digit assignment. All 54,440 surviving candidates below 50 were classified.
 
@@ -81,7 +81,7 @@ Replay the doubly-true counts (MK062, MK063, MK066, MK067): `g++ -O3 -std=c++20 
 | MK087 | L=-U | solved | Decodes to ABCD / EFGE / HCDI / FJAC. [All 16 extrema](#mk087--four-characters-sixteen-puzzles) are unique. |
 | MK090 | Order-three uniqueness | refuted | Same failed uniqueness claim as MK048. [Stage-two evidence](#mk048-and-mk090--where-the-order-three-chain-breaks). |
 | MK091 | Order-four construction | solved | Four unique stages, then 75 assignments at stage five. See MK049. |
-| MK092 | Higher order | unsolved | Reverse search found no pure predecessor of TAR + STAR = TREE under the given suffix-square rule at widths 3,4,4. No higher-order example found. |
+| MK092 | Higher order | solved | [Order 7 with Keith’s original square-suffix rule](#mk092--seven-in-a-row), plus the all-English order-6 seed `WAKEN + WEAKEN = SQUEAK`. |
 | MK093 | More words | solved | Order 3 with four words: 2×AB + AA = BBC. 2×72 + 77 = 221 → 2×12 + 96 = 120 → 2×11 + 78 = 100; next stage has 14 assignments. |
 
 ## Detailed results
@@ -208,6 +208,29 @@ Angles are clockwise; the mirror reverses each row before rotation. Each sum use
 | Mirror 90° | 8 | 2486 + 5602 + 1297 = **9385** | 4657 + 3704 + 1492 = **9853** |
 | Mirror 180° | 24 | 3970 + 1086 + 2352 = **7408** | 3598 + 1820 + 4364 = **9782** |
 | Mirror 270° | 13 | 2085 + 1536 + 3472 = **7093** | 4857 + 3710 + 1294 = **9861** |
+
+### MK092 — Seven in a row
+
+**`REBEL + RIEBEL = ALBINI` has order exactly 7.** Riebel and Albini are surnames. For an all-English seed, **`WAKEN + WEAKEN = SQUEAK` has order exactly 6.**
+
+Solve each stage independently with distinct digits and no leading zero. Square each number, retain as many trailing digits as the original number had, and encode them as A=0 through J=9, as in [Keith’s corrected statement](https://www.cadaeic.net/alphas.htm#order). The first row gives `47824, 687824, 471296`, which spell the second row. No suffix in either chain needs padding.
+
+| Stage | Cryptarithm | Only solution |
+|---:|---|---|
+| 1 | `REBEL + RIEBEL = ALBINI` | 83732 + 843732 = 927464 |
+| 2 | `EHICE + GIHICE = EHBCJG` | 92379 + 832379 = 924758 |
+| 3 | `HJGEB + HJJGEB = DFIFGE` | 38105 + 388105 = 426210 |
+| 4 | `JBACF + EJBACF = JGEBAA` | 67894 + 567894 = 635788 |
+| 5 | `JFCDG + FJFCDG = DIAJEE` | 57283 + 757283 = 814566 |
+| 6 | `ECAIJ + FECAIJ = HGIDFG` | 91534 + 691534 = 783068 |
+| 7 | `HDBFG + CHDBFG = EJCGCE` | 51867 + 351867 = 403734 |
+| 8 | `IFGIJ + DIFGIJ = BECHFG` | No solution |
+
+The order-6 seed solves to `25879 + 275879 = 301758`. Its second stage, `CCGEB + CCCGEB = IJAFGE`, uniquely gives `88105 + 888105 = 976210`. This and row 3 above both square to the suffixes `91025, 491025, 964100`, so the two chains merge at row 4.
+
+Both chains were checked by [enumerating digit assignments](benchmarks/keith_order.py) (`python benchmarks/keith_order.py`) and independently by CP-SAT. The terminal puzzle is impossible: its longer addend and result have the same last five symbols, so their difference is a multiple of 100000. The shorter, five-digit addend cannot equal that difference.
+
+**How the search worked.** Addends with the same last four digits have squares with the same last four digits. That equality survives relabeling, and every solution of such a pattern must obey it. So [the search](benchmarks/keith_order_search.cpp) groups just the 7,605,000 sums of widths 5, 6, 6 with that shared suffix by digit-equality pattern. The 1,504,753 singleton groups are the unique stages. Linking their square suffixes back to the same table finds three order-7 seeds without padding, all merging at row 2 above. Seven is a construction, not a global upper bound.
 
 ### Historical note on doubly-true puzzles
 
